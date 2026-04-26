@@ -1,0 +1,17 @@
+services:
+  casdoor:
+    image: casbin/casdoor-all-in-one:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./casdoor-data:/var/lib/casdoor
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./certs:/etc/nginx/certs
+    depends_on:
+      - casdoor
